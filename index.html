@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Alex Morgan, independent digital designer and developer." />
+  <title>Alex Morgan — Digital Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink:#17251f; --paper:#f5f4ee; --lime:#c6ff53; --coral:#ff775f; --cream:#fffdf7; --line:rgba(23,37,31,.16); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:Manrope,Arial,sans-serif; overflow-x:hidden; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1180px, calc(100% - 48px)); margin:auto; }
+    nav { height:92px; display:flex; align-items:center; justify-content:space-between; position:relative; z-index:4; }
+    .logo { font:700 23px/1 'Playfair Display',serif; letter-spacing:-1.2px; }
+    .logo i { color:var(--coral); }
+    .nav-links { display:flex; gap:27px; align-items:center; font:500 12px 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.04em; }
+    .pill { background:var(--ink); color:var(--paper); padding:12px 17px; border-radius:99px; transition:.25s; }
+    .pill:hover { background:var(--coral); transform:translateY(-2px); }
+    .hero { min-height:610px; position:relative; padding:70px 0 80px; isolation:isolate; }
+    .eyebrow { font:500 12px 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.08em; display:flex; align-items:center; gap:10px; }
+    .eyebrow:before { content:''; width:28px; height:1px; background:var(--ink); }
+    h1 { font-size:clamp(56px,9vw,126px); line-height:.9; letter-spacing:-.075em; max-width:970px; margin:30px 0 30px; font-weight:800; }
+    h1 em { font-family:'Playfair Display',serif; font-weight:600; color:var(--coral); letter-spacing:-.08em; }
+    .hero-bottom { display:flex; justify-content:space-between; align-items:end; gap:30px; }
+    .intro { max-width:400px; font-size:16px; line-height:1.7; margin:0; }
+    .availability { text-align:right; font:500 11px/1.5 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.04em; }
+    .availability span { display:inline-block; width:9px; height:9px; border-radius:50%; background:#56c770; margin-right:7px; box-shadow:0 0 0 4px rgba(86,199,112,.16); }
+    .blob { position:absolute; z-index:-1; border-radius:50%; filter:blur(.2px); }
+    .blob.one { width:370px; height:370px; background:var(--lime); right:-80px; top:15px; border-radius:48% 52% 64% 36% / 45% 47% 53% 55%; transform:rotate(-15deg); }
+    .blob.two { width:112px; height:112px; background:var(--coral); left:39%; bottom:45px; border-radius:62% 38% 63% 37% / 42% 58% 42% 58%; }
+    .marquee { border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; white-space:nowrap; padding:14px 0; transform:rotate(-1.5deg) scale(1.03); background:var(--cream); }
+    .marquee div { display:inline-block; animation:move 24s linear infinite; font:500 13px 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.08em; }
+    .marquee b { color:var(--coral); font-size:18px; padding:0 20px; }
+    @keyframes move { to { transform:translateX(-50%); } }
+    section { padding:130px 0; }
+    .section-top { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:48px; }
+    .section-label { font:500 12px 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.08em; }
+    h2 { margin:0; font-size:clamp(36px,5vw,64px); letter-spacing:-.065em; line-height:1; }
+    .projects { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+    .project { min-height:420px; padding:26px; display:flex; flex-direction:column; justify-content:space-between; border-radius:4px; overflow:hidden; position:relative; transition:transform .3s ease; }
+    .project:hover { transform:translateY(-7px); }
+    .project:nth-child(1) { background:#d6d0ff; } .project:nth-child(2) { background:#ffb7a8; } .project:nth-child(3) { background:#bddfca; } .project:nth-child(4) { background:#f5d774; }
+    .project-num, .project-type { font:500 11px 'DM Mono',monospace; text-transform:uppercase; }
+    .project-visual { position:absolute; inset:70px 45px 105px; display:flex; align-items:center; justify-content:center; }
+    .visual-card { width:80%; height:72%; background:#fffdf7; box-shadow:12px 14px 0 rgba(23,37,31,.12); padding:20px; transform:rotate(-6deg); }
+    .visual-card .bar { width:55%; height:9px; background:var(--ink); margin-bottom:10px; } .visual-card .bar.small { width:35%; background:var(--coral); }
+    .visual-circle { width:145px; height:145px; border-radius:50%; border:25px solid var(--ink); position:relative; } .visual-circle:after { content:''; position:absolute; width:75px; height:20px; background:var(--lime); right:-65px; bottom:-7px; }
+    .visual-arch { width:180px; height:200px; border-radius:100px 100px 0 0; background:var(--ink); border:16px solid var(--cream); box-shadow:18px 18px 0 var(--coral); }
+    .visual-grid { display:grid; grid-template-columns:repeat(3,47px); gap:8px; transform:rotate(10deg); } .visual-grid span { height:47px; background:var(--cream); } .visual-grid span:nth-child(2n) { background:var(--ink); } .visual-grid span:nth-child(3n) { background:var(--coral); }
+    .project-info { position:relative; z-index:1; display:flex; justify-content:space-between; gap:12px; align-items:end; } .project h3 { font-size:23px; letter-spacing:-.05em; margin:0 0 4px; } .project p { font-size:12px; margin:0; }
+    .about { background:var(--ink); color:var(--cream); position:relative; overflow:hidden; }
+    .about .wrap { display:grid; grid-template-columns:1.2fr .8fr; gap:80px; position:relative; }
+    .about h2 { font-size:clamp(43px,5.6vw,74px); } .about h2 em { color:var(--lime); font-family:'Playfair Display',serif; font-weight:600; }
+    .about-copy { font-size:17px; line-height:1.75; margin:0 0 28px; max-width:440px; }
+    .services { list-style:none; padding:0; margin:35px 0 0; border-top:1px solid rgba(255,255,255,.25); }
+    .services li { padding:13px 0; border-bottom:1px solid rgba(255,255,255,.25); display:flex; justify-content:space-between; font-size:14px; }
+    .services span { font:12px 'DM Mono',monospace; color:var(--lime); }
+    .big-a { position:absolute; right:-20px; bottom:-100px; font:700 430px/.7 'Playfair Display',serif; color:rgba(255,255,255,.035); }
+    .contact { padding:120px 0 55px; }
+    .contact h2 { max-width:850px; font-size:clamp(48px,7vw,92px); } .contact h2 a { border-bottom:4px solid var(--coral); }
+    footer { display:flex; justify-content:space-between; border-top:1px solid var(--line); padding-top:22px; margin-top:95px; font:11px 'DM Mono',monospace; text-transform:uppercase; }
+    .socials { display:flex; gap:19px; } .socials a:hover { color:var(--coral); }
+    @media (max-width:700px) { .wrap { width:min(100% - 32px,1180px); } nav { height:75px; } .nav-links a:not(.pill) { display:none; } .hero { min-height:560px; padding-top:65px; } .hero-bottom { align-items:start; flex-direction:column; } .availability { text-align:left; } .blob.one { width:220px; height:220px; right:-80px; top:30px; } .blob.two { left:65%; bottom:12px; } section { padding:80px 0; } .projects { grid-template-columns:1fr; } .project { min-height:370px; } .about .wrap { grid-template-columns:1fr; gap:35px; } .contact { padding-top:85px; } footer { margin-top:70px; flex-direction:column; gap:17px; } }
+  </style>
+</head>
+<body>
+  <header class="wrap"><nav><a class="logo" href="#top">AM<i>.</i></a><div class="nav-links"><a href="#work">Work</a><a href="#about">About</a><a class="pill" href="#contact">Let's talk ↗</a></div></nav></header>
+  <main id="top">
+    <section class="hero wrap"><div class="blob one"></div><div class="blob two"></div><div class="eyebrow">Independent designer &amp; developer</div><h1>I make digital<br>things feel <em>alive.</em></h1><div class="hero-bottom"><p class="intro">I’m Alex — a multidisciplinary creative crafting memorable brands, thoughtful websites, and playful experiences.</p><p class="availability"><span></span> Available for select projects<br>2025 — 2026</p></div></section>
+    <div class="marquee"><div>Brand identities <b>✦</b> Digital experiences <b>✦</b> Art direction <b>✦</b> Creative development <b>✦</b> Brand identities <b>✦</b> Digital experiences <b>✦</b> Art direction <b>✦</b> Creative development <b>✦</b></div></div>
+    <section class="wrap" id="work"><div class="section-top"><h2>Selected work</h2><span class="section-label">(2022—25)</span></div><div class="projects">
+      <a class="project" href="#contact"><span class="project-num">01 / 04</span><div class="project-visual"><div class="visual-card"><div class="bar"></div><div class="bar small"></div></div></div><div class="project-info"><div><h3>Mono Objects</h3><p>Brand identity &amp; e-commerce</p></div><span class="project-type">View ↗</span></div></a>
+      <a class="project" href="#contact"><span class="project-num">02 / 04</span><div class="project-visual"><div class="visual-circle"></div></div><div class="project-info"><div><h3>Field Notes</h3><p>Editorial platform</p></div><span class="project-type">View ↗</span></div></a>
+      <a class="project" href="#contact"><span class="project-num">03 / 04</span><div class="project-visual"><div class="visual-arch"></div></div><div class="project-info"><div><h3>Agora Studio</h3><p>Culture &amp; strategy</p></div><span class="project-type">View ↗</span></div></a>
+      <a class="project" href="#contact"><span class="project-num">04 / 04</span><div class="project-visual"><div class="visual-grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div><div class="project-info"><div><h3>Good Grid</h3><p>Community app</p></div><span class="project-type">View ↗</span></div></a>
+    </div></section>
+    <section class="about" id="about"><div class="big-a">A</div><div class="wrap"><div><span class="section-label">A little about me</span><h2>Small studio energy.<br><em>Big ideas.</em></h2></div><div><p class="about-copy">With a sharp eye for the details and a soft spot for the unexpected, I partner with people who care about making a difference — and looking good while doing it.</p><ul class="services"><li>Brand strategy <span>01</span></li><li>Visual identity <span>02</span></li><li>Web design &amp; build <span>03</span></li><li>Motion &amp; campaigns <span>04</span></li></ul></div></div></section>
+    <section class="contact wrap" id="contact"><span class="eyebrow">Have a project in mind?</span><h2>Let’s make something <a href="mailto:hello@alexmorgan.design">wonderful</a>.</h2><footer><span>© 2025 Alex Morgan. All good things.</span><div class="socials"><a href="#">LinkedIn ↗</a><a href="#">Instagram ↗</a><a href="#top">Back to top ↑</a></div></footer></section>
+  </main>
+</body>
+</html>
